@@ -3,7 +3,7 @@ services:
   home:
     # Pinned deliberately: no :latest, so a pull can never move the deployment to a
     # different build. ops/release.sh writes the tag.
-    image: ghcr.io/mqqx/home:0.1.0
+    image: ghcr.io/mqqx/home:0.1.1
     container_name: home
     restart: unless-stopped
     env_file: home.env
