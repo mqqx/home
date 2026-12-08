@@ -1,56 +1,27 @@
 import { describe, expect, it } from 'vitest';
-import { claudeSession, codexSession, perDay } from './sessions.ts';
+import { claudeSessions, codexSession, perDay } from './sessions.ts';
 
 const line = (value: object) => JSON.stringify(value);
 
-describe('claudeSession', () => {
-	it('shouldCountTypedPrompts_whenTheLogMixesInToolResultsAndCommands', () => {
+describe('claudeSessions', () => {
+	it('shouldGroupTypedPromptsBySession_whenTheHistoryMixesInCommands', () => {
+		const prompt = (sessionId: string, timestamp: string, display: string) =>
+			line({ display, pastedContents: {}, timestamp: Date.parse(timestamp), sessionId });
 		const lines = [
-			line({ type: 'mode', mode: 'auto' }),
-			line({
-				type: 'user',
-				timestamp: '2026-12-08T02:00:00Z',
-				message: { content: 'build the page' }
-			}),
-			line({ type: 'assistant', timestamp: '2026-12-08T02:00:05Z', message: { content: [] } }),
-			line({
-				type: 'user',
-				timestamp: '2026-12-08T02:00:09Z',
-				message: { content: [{ type: 'tool_result', content: 'ok' }] }
-			}),
-			line({
-				type: 'user',
-				timestamp: '2026-12-08T02:01:00Z',
-				isMeta: true,
-				message: { content: 'Caveat: local command output' }
-			}),
-			line({
-				type: 'user',
-				timestamp: '2026-12-08T02:01:00Z',
-				message: { content: '<command-name>/clear</command-name>' }
-			}),
-			line({
-				type: 'user',
-				timestamp: '2026-12-08T02:02:00Z',
-				message: { content: [{ type: 'text', text: 'make it green' }] }
-			}),
-			'not json'
+			prompt('11111111-1111-4111-8111-111111111111', '2026-12-08T02:00:00Z', 'build the page'),
+			prompt('22222222-2222-4222-8222-222222222222', '2026-12-08T01:00:00Z', 'fix the test'),
+			prompt('11111111-1111-4111-8111-111111111111', '2026-12-08T02:05:00Z', '/clear'),
+			prompt('11111111-1111-4111-8111-111111111111', '2026-12-08T02:09:00Z', '[Image #1] green?'),
+			prompt('11111111-1111-4111-8111-111111111111', '2026-12-08T02:10:00Z', '   '),
+			line({ display: 'from before sessions had ids', timestamp: 1 }),
+			'not json',
+			''
 		];
 
-		expect(claudeSession(lines)).toEqual({ start: '2026-12-08T02:00:00Z', prompts: 2 });
-	});
-
-	it('shouldIgnoreTheSession_whenItIsASubagentsSideChain', () => {
-		const lines = [
-			line({
-				type: 'user',
-				isSidechain: true,
-				timestamp: '2026-12-08T02:00:00Z',
-				message: { content: 'search the repo' }
-			})
-		];
-
-		expect(claudeSession(lines)).toBeNull();
+		expect(claudeSessions(lines)).toEqual([
+			{ start: '2026-12-08T02:00:00.000Z', prompts: 2 },
+			{ start: '2026-12-08T01:00:00.000Z', prompts: 1 }
+		]);
 	});
 });
 

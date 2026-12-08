@@ -15,25 +15,28 @@ const parse = (line: string): Record<string, unknown> | null => {
 	}
 };
 
-/** True for a message the person typed, not a tool result, a command's echo or a reminder */
-function typedByPerson(content: unknown): boolean {
-	if (typeof content === 'string') return content.trim() !== '' && !content.startsWith('<');
-	if (!Array.isArray(content)) return false;
-	return content.every((part) => part?.type === 'text') && content.length > 0;
-}
-
-/** A Claude Code session log (~/.claude/projects/<project>/<id>.jsonl) */
-export function claudeSession(lines: string[]): Session | null {
-	let start: string | null = null;
-	let prompts = 0;
+/**
+ * Claude Code's prompt history (~/.claude/history.jsonl): one line per typed prompt, including
+ * ones sent with an image or while Claude was still working, which the session logs don't always
+ * show as typed. Slash commands don't count as prompts.
+ */
+export function claudeSessions(lines: string[]): Session[] {
+	const sessions = new Map<string, { start: number; prompts: number }>();
 	for (const entry of lines.map(parse)) {
-		if (entry?.type !== 'user' || entry.isSidechain || entry.isMeta) continue;
-		const message = entry.message as { content?: unknown } | undefined;
-		if (!typedByPerson(message?.content)) continue;
-		start ??= String(entry.timestamp);
-		prompts++;
+		const text = typeof entry?.display === 'string' ? entry.display.trim() : '';
+		const { sessionId, timestamp } = entry ?? {};
+		if (typeof sessionId !== 'string' || typeof timestamp !== 'number') continue;
+		if (text === '' || text.startsWith('/')) continue;
+		const session = sessions.get(sessionId);
+		if (session) {
+			session.start = Math.min(session.start, timestamp);
+			session.prompts++;
+		} else sessions.set(sessionId, { start: timestamp, prompts: 1 });
 	}
-	return start ? { start, prompts } : null;
+	return [...sessions.values()].map(({ start, prompts }) => ({
+		start: new Date(start).toISOString(),
+		prompts
+	}));
 }
 
 /** A Codex session log (~/.codex/sessions/YYYY/MM/DD/*.jsonl): every typed prompt starts a task */

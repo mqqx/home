@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { claudeSession, codexSession, perDay, type Session } from '../src/lib/sessions.ts';
+import { claudeSessions, codexSession, perDay, type Session } from '../src/lib/sessions.ts';
 
 const MIN_PROMPTS = 3;
 const SINCE = Date.now() - 380 * 86_400_000;
@@ -40,8 +40,9 @@ const read = (path: string) => readFileSync(path, 'utf8').split('\n');
 const sessions = (paths: string[], parse: (lines: string[]) => Session | null) =>
 	paths.map((path) => parse(read(path))).filter((session) => session !== null);
 
-// Claude: one file per session in each project folder; subagents' logs sit one level deeper
-const claude = perDay(sessions(logs(join(homedir(), '.claude/projects'), 1), claudeSession), {
+// Claude: the prompt history, which outlives the session logs (Claude Code deletes those after
+// cleanupPeriodDays) and goes back to the first session
+const claude = perDay(claudeSessions(read(join(homedir(), '.claude/history.jsonl'))), {
 	minPrompts: MIN_PROMPTS,
 	timeZone
 });
