@@ -90,3 +90,20 @@ test('shouldLoadWithoutPolicyViolations_whenTheCspIsEnforced', async ({ page }) 
 	const fonts = await page.evaluate(() => document.fonts.check('800 54px Archivo'));
 	expect(fonts).toBe(true);
 });
+
+test('shouldNameTheControllerAndTheOnlyCookie_onThePrivacyPage', async ({ page }) => {
+	await page.goto('/');
+
+	await page.getByRole('link', { name: 'Privacy' }).click();
+
+	await expect(page).toHaveURL(/\/privacy$/);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy');
+	await expect(page.getByText('1 Example Street')).toBeVisible();
+	await expect(page.getByText(/only cookie/)).toBeVisible();
+});
+
+test('shouldShowThePrivacyPageInGerman_whenGermanIsPicked', async ({ page }) => {
+	await page.goto('/lang/de?back=/privacy');
+
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Datenschutz');
+});

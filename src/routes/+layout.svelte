@@ -36,6 +36,7 @@
 	<footer>
 		<span>© {new Date().getFullYear()} hmmr dev LLC</span>
 		<a href="/legal">{t.legal}</a>
+		<a href="/privacy">{t.privacy}</a>
 	</footer>
 </div>
 
@@ -124,9 +125,12 @@
 		padding-top: 18px;
 		border-top: 1px solid var(--line);
 		display: flex;
-		justify-content: space-between;
+		gap: 20px;
 		font: 400 12px var(--mono);
 		color: var(--muted);
+	}
+	footer span {
+		margin-right: auto;
 	}
 	@media (max-width: 640px) {
 		.wrap {
