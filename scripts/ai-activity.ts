@@ -1,0 +1,79 @@
+/**
+ * Counts this laptop's Claude Code and Codex working sessions per day and sends them to the page.
+ * Only the per-day counts leave the machine: no prompts, projects or times of day.
+ *
+ *   npm run ai-activity -- --dry-run          print the counts, send nothing
+ *   npm run ai-activity                       send to https://hmmr.dev
+ *   HOME_URL=http://localhost:5173 npm run ai-activity
+ *
+ * The upload token is read from the macOS keychain (service "hmmr-home-ai-upload"), never from
+ * the command line; store it once with
+ *   security add-generic-password -a "$USER" -s hmmr-home-ai-upload -w
+ * which asks for it without echoing it.
+ */
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { claudeSession, codexSession, perDay, type Session } from '../src/lib/sessions.ts';
+
+const MIN_PROMPTS = 3;
+const SINCE = Date.now() - 380 * 86_400_000;
+const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+/** Every .jsonl below `dir` changed within the window; `depth` 0 means only `dir` itself */
+function logs(dir: string, depth: number): string[] {
+	let entries;
+	try {
+		entries = readdirSync(dir, { withFileTypes: true });
+	} catch {
+		return [];
+	}
+	return entries.flatMap((entry) => {
+		const path = join(dir, entry.name);
+		if (entry.isDirectory()) return depth > 0 ? logs(path, depth - 1) : [];
+		return entry.name.endsWith('.jsonl') && statSync(path).mtimeMs >= SINCE ? [path] : [];
+	});
+}
+
+const read = (path: string) => readFileSync(path, 'utf8').split('\n');
+const sessions = (paths: string[], parse: (lines: string[]) => Session | null) =>
+	paths.map((path) => parse(read(path))).filter((session) => session !== null);
+
+// Claude: one file per session in each project folder; subagents' logs sit one level deeper
+const claude = perDay(sessions(logs(join(homedir(), '.claude/projects'), 1), claudeSession), {
+	minPrompts: MIN_PROMPTS,
+	timeZone
+});
+// Codex: sessions/YYYY/MM/DD/*.jsonl
+const codex = perDay(sessions(logs(join(homedir(), '.codex/sessions'), 3), codexSession), {
+	minPrompts: MIN_PROMPTS,
+	timeZone
+});
+
+const total = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
+console.log(
+	`claude: ${total(claude)} sessions on ${Object.keys(claude).length} days, codex: ${total(codex)} on ${Object.keys(codex).length}`
+);
+
+if (process.argv.includes('--dry-run')) process.exit(0);
+
+// AI_UPLOAD_TOKEN only for a local test server; the real one comes from the keychain
+const token =
+	process.env.AI_UPLOAD_TOKEN ??
+	execFileSync(
+		'security',
+		['find-generic-password', '-a', process.env.USER ?? '', '-s', 'hmmr-home-ai-upload', '-w'],
+		{ encoding: 'utf8' }
+	).trim();
+const url = `${process.env.HOME_URL ?? 'https://hmmr.dev'}/api/activity`;
+const answer = await fetch(url, {
+	method: 'PUT',
+	headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+	body: JSON.stringify({ claude, codex })
+});
+if (answer.status !== 204) {
+	console.error(`upload to ${url} failed: ${answer.status} ${await answer.text()}`);
+	process.exit(1);
+}
+console.log(`sent to ${url}`);

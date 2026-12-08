@@ -1,6 +1,8 @@
+node_modules
+.svelte-kit
+build
+data
 .git
-.github
-.idea
-.claude
-ops
-README.md
+.env
+*.env
+*.db
