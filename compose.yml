@@ -1,9 +1,10 @@
 # Joins the shared Traefik stack on the VPS (see ../infra/README.md, "How a service joins").
 services:
   home:
-    # Pinned deliberately: no :latest, so a pull can never move the deployment to a
-    # different build. ops/release.sh writes the tag.
-    image: ghcr.io/mqqx/home:0.1.1
+    # No version here: a release is its tag, and ../infra/bin/release writes the version into the copy it
+    # sends to the host. Still no :latest, so a pull can never move the deployment to a different build.
+    # Roll back with `ops/release.sh <older version> --redeploy`.
+    image: ghcr.io/mqqx/home:${VERSION:?set by ../infra/bin/release in the host's copy}
     container_name: home
     restart: unless-stopped
     env_file: home.env

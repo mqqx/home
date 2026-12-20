@@ -4,6 +4,7 @@
 #
 #   ops/release.sh X.Y.Z              release and deploy
 #   ops/release.sh X.Y.Z --dry-run    checks and image build only, nothing pushed
+#   ops/release.sh X.Y.Z --redeploy   deploy the existing release vX.Y.Z again (rollback)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -15,6 +16,5 @@ CHECKS='lint check test e2e' \
 ENV_FILE=home.env \
 PLACEHOLDERS='=(github_pat_)?0000$' \
 DATA_DIR=1 \
-BUMP_PACKAGE=1 \
 URL=https://hmmr.dev \
 	exec "$RELEASE" "$@"
