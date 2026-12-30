@@ -30,7 +30,7 @@
 
 <Heatmap activity={data.activity} {t} />
 
-<Showcase {t} locale={data.locale} />
+<Showcase {t} locale={data.locale} numbers={data.raxi} />
 
 <style>
 	.intro {

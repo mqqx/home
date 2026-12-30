@@ -21,6 +21,9 @@ source. Fonts are bundled; the page asks no third party for anything.
   `AI_UPLOAD_TOKEN` (read from the macOS keychain, service `hmmr-home-ai-upload`). Nothing else leaves
   the machine: no prompts, projects or times. Claude Code deletes old logs, so the server keeps the
   days before the upload's first day.
+- **Raxi's releases, commits and tests:** the same upload counts them in the Raxi repo next to this one
+  (`../raxi`, its `origin/main`), so the server needs no access to that repo. The page rounds them down
+  to the hundred.
 
 An AI session counts as much as a contribution: most commits come out of those sessions, and the
 five levels are quartiles of the active days, so a weighting would barely change the grid.

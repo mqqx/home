@@ -1,10 +1,13 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DATA_DIR } from '$app/env/private';
-import type { Counts, Sources } from '#lib/activity.ts';
+import type { Counts, RepoNumbers, Sources } from '#lib/activity.ts';
 
 /** What is kept between starts: the last good answer of each source */
-type Stored = { [K in keyof Sources]?: Counts } & { updated?: Record<string, string> };
+type Stored = { [K in keyof Sources]?: Counts } & {
+	raxi?: RepoNumbers;
+	updated?: Record<string, string>;
+};
 
 const file = () => join(DATA_DIR, 'activity.json');
 
@@ -18,6 +21,9 @@ export function readActivity(): Sources {
 	};
 }
 
+/** Unknown until the laptop's first upload */
+export const readRaxi = (): RepoNumbers | undefined => readStored().raxi;
+
 function readStored(): Stored {
 	try {
 		return JSON.parse(readFileSync(file(), 'utf8'));
@@ -27,7 +33,7 @@ function readStored(): Stored {
 }
 
 /** Replaces the given sources, keeps the others; written whole and renamed, so never half a file */
-export function saveActivity(changes: Partial<Sources>) {
+export function saveActivity(changes: Partial<Sources> & { raxi?: RepoNumbers }) {
 	const stored = readStored();
 	const now = new Date().toISOString();
 	const updated = { ...stored.updated };

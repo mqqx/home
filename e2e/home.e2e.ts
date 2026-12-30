@@ -35,6 +35,28 @@ test('shouldShowTheUploadedSessions_whenTheLaptopSentThem', async ({ request, pa
 	await expect(page.getByRole('img', { name: /0 contributions and 7 AI sessions/ })).toBeVisible();
 });
 
+test('shouldShowRaxisNumbersRoundedDown_whenTheLaptopSentThem', async ({ request, browser }) => {
+	const headers = { authorization: `Bearer ${UPLOAD_TOKEN}` };
+	const raxi = { releases: 731, commits: 2499, tests: 7012 };
+	const sent = await request.put('/api/activity', {
+		headers,
+		data: { claude: {}, codex: {}, raxi }
+	});
+	expect(sent.status()).toBe(204);
+	// An upload without them keeps the last ones
+	await request.put('/api/activity', { headers, data: { claude: {}, codex: {} } });
+
+	for (const [locale, numbers] of [
+		['en-US', ['700+ releases', '2,400+ commits', '7,000+ tests', '2 Android apps on Google Play']],
+		['de-DE', ['700+ Releases', '2.400+ Commits', '7.000+ Tests', '2 Android-Apps bei Google Play']]
+	] as const) {
+		const page = await browser.newPage({ locale });
+		await page.goto('/');
+		await expect(page.getByTestId('showcase').getByRole('listitem')).toHaveText([...numbers]);
+		await page.close();
+	}
+});
+
 test('shouldShowTheDaysBreakdown_whenHoveringItsCell', async ({ page }) => {
 	await page.goto('/');
 

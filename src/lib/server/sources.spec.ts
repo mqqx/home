@@ -54,12 +54,23 @@ describe('parseUpload', () => {
 		expect(parseUpload(body)).toEqual(body);
 	});
 
+	it('shouldAcceptRaxisNumbers_whenTheyAreSentAlong', () => {
+		const body = { claude: {}, codex: {}, raxi: { releases: 650, commits: 2083, tests: 6840 } };
+
+		expect(parseUpload(body)).toEqual(body);
+	});
+
 	it.each([
 		{ name: 'no object', body: null },
 		{ name: 'a missing tool', body: { claude: {} } },
 		{ name: 'a bad date', body: { claude: { '08.12.2026': 1 }, codex: {} } },
 		{ name: 'a negative count', body: { claude: { '2026-12-08': -1 }, codex: {} } },
-		{ name: 'a fraction', body: { claude: { '2026-12-08': 1.5 }, codex: {} } }
+		{ name: 'a fraction', body: { claude: { '2026-12-08': 1.5 }, codex: {} } },
+		{ name: 'a missing Raxi number', body: { claude: {}, codex: {}, raxi: { releases: 650 } } },
+		{
+			name: 'an empty Raxi count',
+			body: { claude: {}, codex: {}, raxi: { releases: 650, commits: 2083, tests: 0 } }
+		}
 	])('shouldRefuse_whenTheBodyHas$name', ({ body }) => {
 		expect(() => parseUpload(body)).toThrow();
 	});

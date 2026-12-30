@@ -36,6 +36,6 @@ export default defineConfig({
 	],
 	test: {
 		expect: { requireAssertions: true },
-		include: ['src/**/*.{test,spec}.{js,ts}']
+		include: ['{src,scripts}/**/*.{test,spec}.{js,ts}']
 	}
 });

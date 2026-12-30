@@ -1,6 +1,7 @@
 /**
- * Counts this laptop's Claude Code and Codex working sessions per day and sends them to the page.
- * Only the per-day counts leave the machine: no prompts, projects or times of day.
+ * Counts this laptop's Claude Code and Codex working sessions per day, and the releases, commits and
+ * tests of the Raxi repo next to this one, and sends them to the page. Only the counts leave the
+ * machine: no prompts, projects or times of day.
  *
  *   npm run ai-activity -- --dry-run          print the counts, send nothing
  *   npm run ai-activity                       send to https://hmmr.dev
@@ -15,6 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { repoNumbers } from './repo.ts';
 import { claudeSessions, codexSession, perDay, type Session } from '../src/lib/sessions.ts';
 
 const MIN_PROMPTS = 3;
@@ -52,10 +54,13 @@ const codex = perDay(sessions(logs(join(homedir(), '.codex/sessions'), 3), codex
 	timeZone
 });
 
+const raxi = repoNumbers(join(import.meta.dirname, '../../raxi'));
+
 const total = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
 console.log(
 	`claude: ${total(claude)} sessions on ${Object.keys(claude).length} days, codex: ${total(codex)} on ${Object.keys(codex).length}`
 );
+console.log(`raxi: ${raxi.releases} releases, ${raxi.commits} commits, ${raxi.tests} tests`);
 
 if (process.argv.includes('--dry-run')) process.exit(0);
 
@@ -71,7 +76,7 @@ const url = `${process.env.HOME_URL ?? 'https://hmmr.dev'}/api/activity`;
 const answer = await fetch(url, {
 	method: 'PUT',
 	headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-	body: JSON.stringify({ claude, codex })
+	body: JSON.stringify({ claude, codex, raxi })
 });
 if (answer.status !== 204) {
 	console.error(`upload to ${url} failed: ${answer.status} ${await answer.text()}`);

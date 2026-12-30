@@ -1,4 +1,4 @@
-import type { Counts } from '#lib/activity.ts';
+import type { Counts, RepoNumbers } from '#lib/activity.ts';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -47,11 +47,33 @@ export function parseGithub(answer: unknown): Counts {
 /** GitLab's public calendar.json is already a map of dates to counts */
 export const parseGitlab = (answer: unknown): Counts => counts(answer, 'GitLab');
 
-/** The per-day AI session counts the laptop sends (scripts/ai-activity.ts) */
-export function parseUpload(body: unknown): { claude: Counts; codex: Counts } {
+function repoNumbers(value: unknown, what: string): RepoNumbers {
+	const numbers = (value ?? {}) as Record<string, unknown>;
+	const at = (key: keyof RepoNumbers) => {
+		const number = numbers[key];
+		if (!Number.isInteger(number) || (number as number) <= 0) {
+			throw new Error(`${what}: ${key} is not a whole, positive number`);
+		}
+		return number as number;
+	};
+	return { releases: at('releases'), commits: at('commits'), tests: at('tests') };
+}
+
+export interface Upload {
+	claude: Counts;
+	codex: Counts;
+	raxi?: RepoNumbers;
+}
+
+/** What the laptop sends (scripts/ai-activity.ts): AI sessions per day, and Raxi's numbers */
+export function parseUpload(body: unknown): Upload {
 	if (typeof body !== 'object' || body === null) throw new Error('upload: not an object');
-	const { claude, codex } = body as Record<string, unknown>;
-	return { claude: counts(claude, 'claude'), codex: counts(codex, 'codex') };
+	const { claude, codex, raxi } = body as Record<string, unknown>;
+	return {
+		claude: counts(claude, 'claude'),
+		codex: counts(codex, 'codex'),
+		...(raxi !== undefined && { raxi: repoNumbers(raxi, 'raxi') })
+	};
 }
 
 /**

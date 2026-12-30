@@ -1,7 +1,8 @@
 <script lang="ts">
+	import type { RepoNumbers } from '#lib/activity.ts';
 	import type { Locale, Messages } from '#lib/i18n.ts';
 
-	let { t, locale }: { t: Messages; locale: Locale } = $props();
+	let { t, locale, numbers }: { t: Messages; locale: Locale; numbers?: RepoNumbers } = $props();
 
 	const SLIDES = ['plan', 'shifts', 'driver'] as const;
 	const EVERY = 5000;
@@ -11,6 +12,10 @@
 	let hovered = $state(false);
 	let enlarged = $state(false);
 	let viewer: HTMLDialogElement;
+
+	const COUNTS = ['releases', 'commits', 'tests'] as const;
+	const number = $derived(new Intl.NumberFormat(t.numberLocale));
+	const atLeast = (count: number) => `${number.format(Math.floor(count / 100) * 100)}+`;
 
 	const src = (slide: (typeof SLIDES)[number]) => `/showcase/${slide}-${locale}.webp`;
 	const preview = (slide: (typeof SLIDES)[number]) => `/showcase/${slide}-${locale}-small.webp`;
@@ -65,7 +70,12 @@
 		<div class="about">
 			{#each t.showcaseText as paragraph (paragraph)}<p>{paragraph}</p>{/each}
 			<ul class="numbers">
-				{#each t.showcaseNumbers as [number, what] (what)}<li><b>{number}</b> {what}</li>{/each}
+				{#if numbers}
+					{#each COUNTS as key (key)}
+						<li><b>{atLeast(numbers[key])}</b> {t.showcaseCounts[key]}</li>
+					{/each}
+				{/if}
+				<li><b>2</b> {t.showcaseApps}</li>
 			</ul>
 		</div>
 	</div>

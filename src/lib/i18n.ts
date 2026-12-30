@@ -25,12 +25,8 @@ const en = {
 		'Dispatch, shift planning and billing for taxi companies, plus the app their drivers use on every trip.',
 		'Designed, built and run by me since July 2026, using agentic engineering.'
 	],
-	showcaseNumbers: [
-		['600+', 'releases'],
-		['2,000+', 'commits'],
-		['6,700+', 'tests'],
-		['2', 'Android apps on Google Play']
-	],
+	showcaseCounts: { releases: 'releases', commits: 'commits', tests: 'tests' },
+	showcaseApps: 'Android apps on Google Play',
 	showcaseSlides: { plan: 'Day plan', shifts: 'Shift plan', driver: 'Driver app' },
 	contactMe: 'Get in touch',
 	links: { github: 'GitHub', gitlab: 'GitLab', linkedin: 'LinkedIn' },
@@ -66,12 +62,8 @@ const de: Messages = {
 		'Disposition, Schichtplanung und Abrechnung für Taxiunternehmen, dazu die App, mit der die Fahrer jede Fahrt abwickeln.',
 		'Seit Juli 2026 von mir entworfen, gebaut und betrieben, mit Agentic Engineering.'
 	],
-	showcaseNumbers: [
-		['600+', 'Releases'],
-		['2.000+', 'Commits'],
-		['6.700+', 'Tests'],
-		['2', 'Android-Apps bei Google Play']
-	],
+	showcaseCounts: { releases: 'Releases', commits: 'Commits', tests: 'Tests' },
+	showcaseApps: 'Android-Apps bei Google Play',
 	showcaseSlides: { plan: 'Tagesplan', shifts: 'Schichtplan', driver: 'Raxi Fahrer' },
 	contactMe: 'Kontakt aufnehmen',
 	links: { github: 'GitHub', gitlab: 'GitLab', linkedin: 'LinkedIn' },

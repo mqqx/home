@@ -13,7 +13,7 @@ const sameToken = (given: string, expected: string) => {
 	return a.length === b.length && timingSafeEqual(a, b);
 };
 
-/** The laptop's AI session counts per day (scripts/ai-activity.ts), merged into what is stored */
+/** What the laptop counted (scripts/ai-activity.ts), merged into what is stored */
 export const PUT: RequestHandler = async ({ request }) => {
 	const given = request.headers.get('authorization')?.replace(/^Bearer /, '') ?? '';
 	if (!AI_UPLOAD_TOKEN || !sameToken(given, AI_UPLOAD_TOKEN)) error(401, 'unauthorized');
@@ -26,16 +26,17 @@ export const PUT: RequestHandler = async ({ request }) => {
 	} catch {
 		error(400, 'not JSON');
 	}
-	let counts;
+	let upload;
 	try {
-		counts = parseUpload(body);
+		upload = parseUpload(body);
 	} catch (e) {
 		error(400, (e as Error).message);
 	}
 	const stored = readActivity();
 	saveActivity({
-		claude: mergeUpload(stored.claude, counts.claude),
-		codex: mergeUpload(stored.codex, counts.codex)
+		claude: mergeUpload(stored.claude, upload.claude),
+		codex: mergeUpload(stored.codex, upload.codex),
+		...(upload.raxi && { raxi: upload.raxi })
 	});
 	return new Response(null, { status: 204 });
 };

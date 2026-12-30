@@ -9,6 +9,13 @@ export interface Sources {
 	codex: Counts;
 }
 
+/** How much work is in one project, over its whole life */
+export interface RepoNumbers {
+	releases: number;
+	commits: number;
+	tests: number;
+}
+
 export interface Day {
 	date: string;
 	github: number;
