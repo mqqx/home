@@ -7,7 +7,8 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
 		%sveltekit.head%
 	</head>
-	<body>
+	<!-- Full page loads: a tab opened before a release would look for files that no longer exist -->
+	<body data-sveltekit-reload>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

@@ -122,6 +122,16 @@ test('shouldNameTheControllerAndTheOnlyCookie_onThePrivacyPage', async ({ page }
 	await expect(page.getByText(/only cookie/)).toBeVisible();
 });
 
+test('shouldOpenThePrivacyPage_whenAReleaseReplacedTheOpenPagesFiles', async ({ page }) => {
+	await page.goto('/');
+	await page.waitForLoadState('networkidle');
+	await page.route('**/_app/immutable/**', (route) => route.fulfill({ status: 404 }));
+
+	await page.getByRole('link', { name: 'Privacy' }).click();
+
+	await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+});
+
 test('shouldShowThePrivacyPageInGerman_whenGermanIsPicked', async ({ page }) => {
 	await page.goto('/lang/de?back=/privacy');
 
