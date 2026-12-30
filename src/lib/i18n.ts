@@ -16,12 +16,24 @@ export function pickLocale(saved: string | undefined, acceptLanguage: string | n
 
 const en = {
 	title: 'hmmr.dev — software engineering',
-	description:
-		'hmmr dev LLC: distributed systems, Kubernetes and platform engineering, remote for clients anywhere.',
+	description: 'hmmr dev LLC: building and running software, remote for clients anywhere.',
 	kicker: 'hmmr dev LLC · Software engineering',
-	headline: 'Distributed systems, Kubernetes and platform engineering.',
-	lede: 'Fourteen years of building and running backend systems, from the service code down to the clusters it runs on. Most recently I led the backend of a building-data platform with more than 30 services; today I am digitalising a taxi company of over 50 people, AI-first. Remote, for clients anywhere.',
-	links: { github: 'GitHub', gitlab: 'GitLab', linkedin: 'LinkedIn', email: 'Email' },
+	headline: 'Software that carries real load.',
+	lede: 'Fourteen years of building, releasing and running software, from a credit-card platform for 2.5 million cardholders to a building-data platform with more than 30 services. Today I digitalise businesses. Remote, for clients anywhere.',
+	showcase: 'Raxi · dispatch for taxi companies',
+	showcaseText: [
+		'Dispatch, shift planning and billing for taxi companies, plus the app their drivers use on every trip.',
+		'Designed, built and run by me since July 2026, using agentic engineering.'
+	],
+	showcaseNumbers: [
+		['600+', 'releases'],
+		['2,000+', 'commits'],
+		['6,700+', 'tests'],
+		['2', 'Android apps on Google Play']
+	],
+	showcaseSlides: { plan: 'Day plan', shifts: 'Shift plan', driver: 'Driver app' },
+	contactMe: 'Get in touch',
+	links: { github: 'GitHub', gitlab: 'GitLab', linkedin: 'LinkedIn' },
 	activity: 'Activity · last 12 months',
 	contributions: (n: string) => `${n} contributions`,
 	sessions: (n: string) => `${n} AI sessions`,
@@ -45,12 +57,24 @@ export type Messages = typeof en;
 
 const de: Messages = {
 	title: 'hmmr.dev — Softwareentwicklung',
-	description:
-		'hmmr dev LLC: verteilte Systeme, Kubernetes und Platform Engineering, remote für Kunden überall.',
+	description: 'hmmr dev LLC: Software bauen und betreiben, remote für Kunden überall.',
 	kicker: 'hmmr dev LLC · Softwareentwicklung',
-	headline: 'Verteilte Systeme, Kubernetes und Platform Engineering.',
-	lede: 'Seit vierzehn Jahren baue und betreibe ich Backend-Systeme, vom Service-Code bis zu den Clustern, auf denen er läuft. Zuletzt habe ich das Backend einer Gebäudedatenplattform mit über 30 Services geleitet; heute digitalisiere ich ein Taxiunternehmen mit über 50 Mitarbeitern, KI-first. Remote, für Kunden überall.',
-	links: { github: 'GitHub', gitlab: 'GitLab', linkedin: 'LinkedIn', email: 'E-Mail' },
+	headline: 'Software mit Substanz.',
+	lede: 'Seit vierzehn Jahren entwickle, veröffentliche und betreibe ich Software, von einer Kreditkarten-Plattform für 2,5 Millionen Karteninhaber bis zu einer Gebäudedatenplattform mit über 30 Services. Heute digitalisiere ich Unternehmen. Remote, für Kunden überall.',
+	showcase: 'Raxi · Disposition für Taxiunternehmen',
+	showcaseText: [
+		'Disposition, Schichtplanung und Abrechnung für Taxiunternehmen, dazu die App, mit der die Fahrer jede Fahrt abwickeln.',
+		'Seit Juli 2026 von mir entworfen, gebaut und betrieben, mit Agentic Engineering.'
+	],
+	showcaseNumbers: [
+		['600+', 'Releases'],
+		['2.000+', 'Commits'],
+		['6.700+', 'Tests'],
+		['2', 'Android-Apps bei Google Play']
+	],
+	showcaseSlides: { plan: 'Tagesplan', shifts: 'Schichtplan', driver: 'Raxi Fahrer' },
+	contactMe: 'Kontakt aufnehmen',
+	links: { github: 'GitHub', gitlab: 'GitLab', linkedin: 'LinkedIn' },
 	activity: 'Aktivität · letzte 12 Monate',
 	contributions: (n: string) => `${n} Beiträge`,
 	sessions: (n: string) => `${n} KI-Sessions`,

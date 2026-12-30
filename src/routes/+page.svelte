@@ -1,8 +1,9 @@
 <script lang="ts">
 	import Heatmap from '#lib/components/Heatmap.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Showcase from '#lib/components/Showcase.svelte';
 	import { messages } from '#lib/i18n.ts';
-	import { LINKS } from '#lib/links.ts';
+	import { EMAIL, LINKS } from '#lib/links.ts';
 
 	let { data } = $props();
 	const t = $derived(messages(data.locale));
@@ -13,12 +14,13 @@
 	<h1>{t.headline}</h1>
 	<p class="lede">{t.lede}</p>
 	<nav class="links">
+		<a class="contact" href={`mailto:${EMAIL}`}><Icon name="email" />{t.contactMe}</a>
 		{#each LINKS as link (link.name)}
 			<a
 				href={link.href}
 				title={t.links[link.name]}
 				aria-label={t.links[link.name]}
-				rel={link.name === 'email' ? undefined : 'me noopener'}
+				rel="me noopener"
 			>
 				<Icon name={link.name} />
 			</a>
@@ -27,6 +29,8 @@
 </section>
 
 <Heatmap activity={data.activity} {t} />
+
+<Showcase {t} locale={data.locale} />
 
 <style>
 	.intro {
@@ -42,7 +46,7 @@
 		font: 800 54px/1.02 var(--display);
 		letter-spacing: -0.035em;
 		margin: 18px 0 28px;
-		max-width: 19ch;
+		max-width: 24ch;
 	}
 	.lede {
 		max-width: 60ch;
@@ -61,8 +65,23 @@
 		border: 1px solid var(--line);
 		border-radius: 10px;
 	}
+	.links .contact {
+		width: auto;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 0 16px;
+		font-weight: 500;
+		text-decoration: none;
+		color: var(--bg);
+		background: var(--fg);
+		border-color: var(--fg);
+	}
 	.links a:hover {
 		border-color: var(--muted);
+	}
+	.links .contact:hover {
+		opacity: 0.88;
 	}
 	@media (max-width: 640px) {
 		.intro {

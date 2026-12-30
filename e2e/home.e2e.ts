@@ -51,9 +51,7 @@ test('shouldAnswerInGerman_whenTheBrowserPrefersGerman', async ({ browser }) => 
 	await page.goto('/');
 
 	await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-		'Verteilte Systeme, Kubernetes und Platform Engineering.'
-	);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software mit Substanz.');
 	await context.close();
 });
 
@@ -106,4 +104,89 @@ test('shouldShowThePrivacyPageInGerman_whenGermanIsPicked', async ({ page }) => 
 	await page.goto('/lang/de?back=/privacy');
 
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Datenschutz');
+});
+
+test('shouldShowTheNextRaxiPicture_whenAFewSecondsPass', async ({ page }) => {
+	await page.clock.install();
+	await page.goto('/');
+	const showcase = page.getByTestId('showcase');
+	await expect(showcase.getByRole('link', { name: 'Day plan' })).toBeVisible();
+
+	await page.clock.runFor(6000);
+
+	await expect(showcase.getByRole('link', { name: 'Shift plan' })).toBeVisible();
+	await expect(showcase.getByRole('link', { name: 'Day plan' })).toBeHidden();
+});
+
+test('shouldStayOnThePickedPicture_whenAFewSecondsPass', async ({ page }) => {
+	await page.clock.install();
+	await page.goto('/');
+	const showcase = page.getByTestId('showcase');
+
+	await showcase.getByRole('button', { name: 'Driver app' }).click();
+	await page.mouse.move(0, 0);
+	await page.clock.runFor(20_000);
+
+	await expect(showcase.getByRole('link', { name: 'Driver app' })).toBeVisible();
+});
+
+test('shouldNotMoveByItself_whenReducedMotionIsPreferred', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.clock.install();
+	await page.goto('/');
+
+	await page.clock.runFor(20_000);
+
+	await expect(page.getByTestId('showcase').getByRole('link', { name: 'Day plan' })).toBeVisible();
+});
+
+test('shouldEnlargeThePicture_whenClickedAndCloseItOnEscape', async ({ page }) => {
+	await page.goto('/');
+
+	await page.getByTestId('showcase').getByRole('link', { name: 'Day plan' }).click();
+
+	const enlarged = page.getByRole('dialog').getByRole('img', { name: 'Day plan' });
+	await expect(enlarged).toBeVisible();
+	await expect
+		.poll(() => enlarged.evaluate((image: HTMLImageElement) => image.naturalWidth))
+		.toBeGreaterThan(0);
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+for (const [locale, name, file] of [
+	['en-US', 'Day plan', 'plan-en'],
+	['de-DE', 'Tagesplan', 'plan-de']
+]) {
+	test(`shouldShowRaxiInTheReadersLanguage_when${locale}`, async ({ browser }) => {
+		const context = await browser.newContext({ locale });
+		const page = await context.newPage();
+
+		await page.goto('/');
+
+		const picture = page.getByTestId('showcase').getByRole('img', { name });
+		await expect(picture).toHaveAttribute('src', new RegExp(file));
+		await expect
+			.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
+			.toBeGreaterThan(0);
+		await context.close();
+	});
+}
+
+test('shouldOpenAnEmail_fromTheContactButton', async ({ page }) => {
+	await page.goto('/');
+
+	await expect(page.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+		'href',
+		'mailto:contact@hmmr.dev'
+	);
+});
+
+test('shouldShowTheActivityBeforeRaxi', async ({ page }) => {
+	await page.goto('/');
+
+	const raxi = await page.getByTestId('showcase').boundingBox();
+	const activity = await page.getByRole('img', { name: /AI sessions/ }).boundingBox();
+
+	expect(activity!.y).toBeLessThan(raxi!.y);
 });
