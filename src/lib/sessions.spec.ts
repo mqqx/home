@@ -23,6 +23,42 @@ describe('claudeSessions', () => {
 			{ start: '2026-12-08T01:00:00.000Z', prompts: 1 }
 		]);
 	});
+
+	it('shouldCountPromptsTypedInTheDesktopApp_whenTheHistoryLacksThem', () => {
+		const logged = (sessionId: string, timestamp: string, content: unknown, extra = {}) =>
+			line({
+				type: 'user',
+				entrypoint: 'claude-desktop',
+				origin: { kind: 'human' },
+				sessionId,
+				timestamp,
+				message: { role: 'user', content },
+				...extra
+			});
+		const desktop = '33333333-3333-4333-8333-333333333333';
+		const moved = '44444444-4444-4444-8444-444444444444';
+		const lines = [
+			logged(desktop, '2026-12-27T02:00:00Z', 'build the page'),
+			logged(desktop, '2026-12-27T02:01:00Z', [{ type: 'text', text: 'and this' }]),
+			logged(desktop, '2026-12-27T02:02:00Z', [{ type: 'image', source: {} }]),
+			logged(desktop, '2026-12-27T02:03:00Z', '<command-message>release</command-message>'),
+			logged(desktop, '2026-12-27T02:04:00Z', [{ type: 'tool_result', content: 'ok' }], {
+				origin: undefined
+			}),
+			logged(desktop, '2026-12-27T02:05:00Z', '<task-notification>', {
+				origin: { kind: 'task-notification' }
+			}),
+			// begun in the terminal, whose prompts are in the history too, then continued in the app
+			line({ display: 'start', timestamp: Date.parse('2026-12-27T03:00:00Z'), sessionId: moved }),
+			logged(moved, '2026-12-27T03:00:00Z', 'start', { entrypoint: 'cli' }),
+			logged(moved, '2026-12-27T03:10:00Z', 'go on')
+		];
+
+		expect(claudeSessions(lines)).toEqual([
+			{ start: '2026-12-27T02:00:00.000Z', prompts: 3 },
+			{ start: '2026-12-27T03:00:00.000Z', prompts: 2 }
+		]);
+	});
 });
 
 describe('codexSession', () => {

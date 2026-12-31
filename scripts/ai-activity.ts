@@ -43,11 +43,15 @@ const sessions = (paths: string[], parse: (lines: string[]) => Session | null) =
 	paths.map((path) => parse(read(path))).filter((session) => session !== null);
 
 // Claude: the prompt history, which outlives the session logs (Claude Code deletes those after
-// cleanupPeriodDays) and goes back to the first session
-const claude = perDay(claudeSessions(read(join(homedir(), '.claude/history.jsonl'))), {
-	minPrompts: MIN_PROMPTS,
-	timeZone
-});
+// cleanupPeriodDays) and goes back to the first session, plus the logs for the desktop app, which
+// does not write to the history. The logs are gigabytes, so only the app's own lines are kept.
+const desktopLines = logs(join(homedir(), '.claude/projects'), 1).flatMap((path) =>
+	read(path).filter((line) => line.includes('"claude-desktop"') && line.includes('"human"'))
+);
+const claude = perDay(
+	claudeSessions([...read(join(homedir(), '.claude/history.jsonl')), ...desktopLines]),
+	{ minPrompts: MIN_PROMPTS, timeZone }
+);
 // Codex: sessions/YYYY/MM/DD/*.jsonl
 const codex = perDay(sessions(logs(join(homedir(), '.codex/sessions'), 3), codexSession), {
 	minPrompts: MIN_PROMPTS,

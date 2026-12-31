@@ -17,7 +17,7 @@ source. Fonts are bundled; the page asks no third party for anything.
 - **Claude Code and Codex:** only the laptop has them. `npm run ai-activity` counts the sessions
   with at least 3 typed prompts per local day (Claude from its prompt history `~/.claude/history.jsonl`,
   which goes back further than the session logs and also holds prompts sent with an image or
-  mid-turn; Codex from its session logs) and `PUT`s the counts to `/api/activity` with
+  mid-turn, plus the session logs for the desktop app, which does not write to that history; Codex from its session logs) and `PUT`s the counts to `/api/activity` with
   `AI_UPLOAD_TOKEN` (read from the macOS keychain, service `hmmr-home-ai-upload`). Nothing else leaves
   the machine: no prompts, projects or times. Claude Code deletes old logs, so the server keeps the
   days before the upload's first day.
