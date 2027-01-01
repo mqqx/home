@@ -19,6 +19,28 @@ const en = {
 	description: 'hmmr dev LLC: building and running software, remote for clients anywhere.',
 	headline: 'Software that carries real load.',
 	lede: 'Fourteen years of building, releasing and running software, from a credit-card platform for 2.5 million cardholders to a building-data platform with more than 30 services. Today I digitalise businesses. Remote, for clients anywhere.',
+	projects: {
+		Office: {
+			title: 'Time tracking and invoicing',
+			text: 'Turn recorded hours into ZUGFeRD invoices and download XRechnung files for clients who need them.',
+			alt: 'Time entries for a project workday'
+		},
+		Dashboard: {
+			title: 'Air quality and markets',
+			text: 'Compare a year of fine particle levels in Bangkok and Nuremberg alongside exchange rates and market trends.',
+			alt: 'PM2.5 in Bangkok and Nuremberg and example market prices'
+		},
+		Health: {
+			title: 'Health records',
+			text: 'Review checkup results alongside years of Apple Health data on sleep, activity and resting heart rate.',
+			alt: 'Example activity, sleep and pulse trends'
+		},
+		Travel: {
+			title: 'Interactive travel map',
+			text: 'Mark places you’ve lived, visited or want to see. Compare your globe with a friend’s or replay a journey.',
+			alt: 'Interactive globe with 18 countries visited'
+		}
+	},
 	showcase: 'Raxi · dispatch for taxi companies',
 	showcaseText: [
 		'Dispatch, shift planning and billing for taxi companies, plus the app their drivers use on every trip.',
@@ -57,6 +79,28 @@ const de: Messages = {
 	description: 'hmmr dev LLC: Software bauen und betreiben, remote für Kunden überall.',
 	headline: 'Software mit Substanz.',
 	lede: 'Seit vierzehn Jahren entwickle, veröffentliche und betreibe ich Software, von einer Kreditkarten-Plattform für 2,5 Millionen Karteninhaber bis zu einer Gebäudedatenplattform mit über 30 Services. Heute digitalisiere ich Unternehmen. Remote, für Kunden überall.',
+	projects: {
+		Office: {
+			title: 'Zeiterfassung und Rechnungen',
+			text: 'Aus erfassten Stunden entstehen ZUGFeRD-Rechnungen. Bei Bedarf steht auch eine XRechnung zum Download bereit.',
+			alt: 'Zeiteinträge eines Arbeitstags'
+		},
+		Dashboard: {
+			title: 'Luftqualität und Märkte',
+			text: 'Ein Jahr Feinstaubwerte für Bangkok und Nürnberg im Vergleich, ergänzt um Wechselkurse und Markttrends.',
+			alt: 'Feinstaub in Bangkok und Nürnberg und beispielhafte Kursdaten'
+		},
+		Health: {
+			title: 'Gesundheitsdaten',
+			text: 'Untersuchungsergebnisse nachlesen und über Jahre verfolgen, wie sich Schlaf, Bewegung und Ruhepuls laut Apple Health entwickeln.',
+			alt: 'Beispielverläufe für Bewegung, Schlaf und Puls'
+		},
+		Travel: {
+			title: 'Interaktive Reisekarte',
+			text: 'Wohnorte, besuchte Länder und Reiseziele markieren, den Globus mit Freunden vergleichen und Reisen nachspielen.',
+			alt: 'Globus mit 18 besuchten Ländern'
+		}
+	},
 	showcase: 'Raxi · Disposition für Taxiunternehmen',
 	showcaseText: [
 		'Disposition, Schichtplanung und Abrechnung für Taxiunternehmen, dazu die App, mit der die Fahrer jede Fahrt abwickeln.',

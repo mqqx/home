@@ -249,3 +249,21 @@ test('the theme button overrides the device preference across reloads', async ({
 	await page.getByRole('button', { name: 'Switch to dark mode' }).click();
 	await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(15, 15, 13)');
 });
+
+test('the four smaller projects follow Raxi and open real screenshots', async ({ page }) => {
+	await page.goto('/');
+	const headings = await page.locator('h2').allTextContents();
+	expect(headings.slice(-5)).toEqual([
+		expect.stringContaining('Raxi'),
+		'Office',
+		'Dashboard',
+		'Health',
+		'Travel'
+	]);
+	for (const project of ['Office', 'Dashboard', 'Health', 'Travel']) {
+		await page.getByRole('link', { name: new RegExp('^' + project) }).click();
+		const image = page.getByRole('dialog').locator('img');
+		await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1120);
+		await page.keyboard.press('Escape');
+	}
+});

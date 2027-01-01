@@ -10,7 +10,16 @@
 	let current = $state(0);
 	let picked = $state(false);
 	let hovered = $state(false);
-	let enlarged = $state(false);
+	function project(name: keyof Messages['projects'], file: string) {
+		return { name, image: `/showcase/${file}.webp`, ...t.projects[name] };
+	}
+	const projects = $derived([
+		project('Office', 'office'),
+		project('Dashboard', `me-${locale}`),
+		project('Health', `health-${locale}`),
+		project('Travel', `travel-${locale}`)
+	] as const);
+	let enlarged = $state<{ src: string; alt: string }>();
 	let viewer: HTMLDialogElement;
 
 	const COUNTS = ['releases', 'commits', 'tests'] as const;
@@ -32,12 +41,13 @@
 		picked = true;
 	}
 
-	function enlarge(event: MouseEvent) {
+	function enlarge(event: MouseEvent & { currentTarget: HTMLAnchorElement }) {
 		// A phone's screen is no wider than the preview: the link opens the picture itself, which can be pinched
 		const newTab = event.metaKey || event.ctrlKey || event.shiftKey;
 		if (newTab || matchMedia('(max-width: 640px)').matches) return;
 		event.preventDefault();
-		enlarged = true;
+		const link = event.currentTarget;
+		enlarged = { src: link.href, alt: link.querySelector('img')!.alt };
 		viewer.showModal();
 	}
 </script>
@@ -81,10 +91,23 @@
 	</div>
 </section>
 
+<div class="projects">
+	{#each projects as { name, image, title, text, alt } (name)}
+		<section>
+			<h2>{name}</h2>
+			<a href={image} onclick={enlarge}>
+				<img src={image} alt={`${name} · ${alt}`} width="1120" height="760" loading="lazy" />
+			</a>
+			<h3>{title}</h3>
+			<p>{text}</p>
+		</section>
+	{/each}
+</div>
+
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={viewer} onclick={() => viewer.close()} onclose={() => (enlarged = false)}>
+<dialog bind:this={viewer} onclick={() => viewer.close()} onclose={() => (enlarged = undefined)}>
 	{#if enlarged}
-		<img src={src(SLIDES[current])} alt={t.showcaseSlides[SLIDES[current]]} />
+		<img src={enlarged.src} alt={enlarged.alt} />
 	{/if}
 </dialog>
 
@@ -101,7 +124,7 @@
 	}
 	.project {
 		display: grid;
-		grid-template-columns: 420px 1fr;
+		grid-template-columns: min(56%, 560px) 1fr;
 		gap: 40px;
 		align-items: start;
 	}
@@ -174,6 +197,34 @@
 		font-weight: 500;
 		color: var(--fg);
 	}
+	.projects {
+		margin-top: 64px;
+		border-top: 1px solid var(--line);
+		padding-top: 48px;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 48px 40px;
+	}
+	.projects a {
+		display: block;
+		cursor: zoom-in;
+	}
+	.projects img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+	}
+	.projects h3 {
+		font: 800 21px/1.25 var(--display);
+		letter-spacing: -0.02em;
+		margin: 18px 0 6px;
+	}
+	.projects p {
+		font-size: 16px;
+		opacity: 0.86;
+	}
 	dialog {
 		margin: auto;
 		padding: 0;
@@ -192,10 +243,18 @@
 		max-height: 94vh;
 		border-radius: 10px;
 	}
-	@media (max-width: 640px) {
+	@media (max-width: 800px) {
 		.project {
 			grid-template-columns: 1fr;
 			gap: 24px;
+		}
+	}
+	@media (max-width: 640px) {
+		.projects {
+			grid-template-columns: 1fr;
+			gap: 40px;
+			margin-top: 44px;
+			padding-top: 40px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
