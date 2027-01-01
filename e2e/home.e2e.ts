@@ -231,7 +231,7 @@ test('the home link follows the color scheme and shares a large preview', async 
 		await page.emulateMedia({ colorScheme: scheme });
 		await expect
 			.poll(() => logo.evaluate((img: HTMLImageElement) => img.currentSrc))
-			.toContain(`/brand/signature-${scheme}.svg`);
+			.toContain(`/brand/header-${scheme}.svg`);
 	}
 	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
 		'content',

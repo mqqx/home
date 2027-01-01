@@ -30,8 +30,8 @@
 	<header>
 		<a class="mark" href="/">
 			<picture>
-				<source media="(prefers-color-scheme: light)" srcset="/brand/signature-light.svg" />
-				<img src="/brand/signature-dark.svg" width="1005" height="238" alt="hmmr.dev" />
+				<source media="(prefers-color-scheme: light)" srcset="/brand/header-light.svg" />
+				<img src="/brand/header-dark.svg" width="1005" height="250" alt="hmmr.dev" />
 			</picture>
 		</a>
 		<a
