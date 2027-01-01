@@ -19,9 +19,8 @@ const en = {
 	description: 'hmmr dev LLC: building and running software, remote for clients anywhere.',
 	headline: 'Software that carries real load.',
 	lede: [
-		'I’m Maximilian Hammer, a senior full-stack engineer. I build and run software that businesses depend on, from platforms serving millions to complete products I take from first idea to production.',
-		'Today I digitalise entire businesses, directing AI agents to deliver what used to take a whole team. The latest example is Raxi, which a taxi company runs its daily operations on, from dispatch to billing.',
-		'Behind that are fourteen years of engineering: I built self-service portals for regional energy providers, worked on a multi-tenant credit-card platform for 2.5 million cardholders, and led the end-to-end overhaul of a building-data platform with 30+ services. Available for freelance projects, remote.'
+		'I’m Max, a senior full-stack engineer. I digitalise entire businesses, directing AI agents to deliver what used to take a whole team.',
+		'Behind that are fourteen years of engineering, from a credit-card platform for 2.5 million cardholders to a building-data platform with 30+ services, whose overhaul I led. Available for freelance projects, remote.'
 	],
 	projects: {
 		Office: {
@@ -84,9 +83,8 @@ const de: Messages = {
 	description: 'hmmr dev LLC: Software bauen und betreiben, remote für Kunden überall.',
 	headline: 'Software mit Substanz.',
 	lede: [
-		'Ich bin Maximilian Hammer, Senior Full-Stack-Entwickler. Ich baue und betreibe Software, auf die Unternehmen angewiesen sind, von Plattformen für Millionen Nutzer bis zu kompletten Produkten, die ich von der ersten Idee in den Betrieb bringe.',
-		'Heute digitalisiere ich ganze Unternehmen und steuere dabei KI-Agenten, die umsetzen, wofür es früher ein ganzes Team brauchte. Jüngstes Beispiel ist Raxi: Damit steuert ein Taxiunternehmen sein Tagesgeschäft, von der Disposition bis zur Abrechnung.',
-		'Dahinter stehen vierzehn Jahre Erfahrung: Ich habe Self-Service-Portale für regionale Energieversorger entwickelt, an einer mandantenfähigen Kreditkarten-Plattform für 2,5 Millionen Karteninhaber gearbeitet und die technische Neuaufstellung einer Gebäudedatenplattform mit über 30 Services geleitet. Verfügbar für freiberufliche Projekte, remote.'
+		'Ich bin Max, Senior Full-Stack-Entwickler. Ich digitalisiere ganze Unternehmen und steuere dabei KI-Agenten, die umsetzen, wofür es früher ein ganzes Team brauchte.',
+		'Dahinter stehen vierzehn Jahre Erfahrung, von einer Kreditkarten-Plattform für 2,5 Millionen Karteninhaber bis zu einer Gebäudedatenplattform mit über 30 Services, deren technische Neuaufstellung ich geleitet habe. Verfügbar für freiberufliche Projekte, remote.'
 	],
 	projects: {
 		Office: {

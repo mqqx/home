@@ -268,14 +268,19 @@ test('the four smaller projects follow Raxi and open real screenshots', async ({
 	}
 });
 
-for (const [locale, role, today, offer] of [
+for (const [locale, who, today, offer] of [
 	[
 		'en-US',
-		'senior full-stack engineer',
+		'I’m Max, a senior full-stack engineer',
 		'directing AI agents',
 		'Available for freelance projects'
 	],
-	['de-DE', 'Senior Full-Stack-Entwickler', 'KI-Agenten', 'Verfügbar für freiberufliche Projekte']
+	[
+		'de-DE',
+		'Ich bin Max, Senior Full-Stack-Entwickler',
+		'KI-Agenten',
+		'Verfügbar für freiberufliche Projekte'
+	]
 ]) {
 	test(`shouldSayWhoIsBehindThePageAndWhatIsOffered_when${locale}`, async ({ browser }) => {
 		const context = await browser.newContext({ locale });
@@ -284,8 +289,7 @@ for (const [locale, role, today, offer] of [
 		await page.goto('/');
 
 		const intro = page.getByTestId('intro');
-		await expect(intro).toContainText('Maximilian Hammer');
-		await expect(intro).toContainText(role);
+		await expect(intro).toContainText(who);
 		await expect(intro).toContainText(today);
 		await expect(intro).toContainText(offer);
 		await context.close();
