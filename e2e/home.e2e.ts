@@ -226,7 +226,7 @@ test('shouldShowTheActivityBeforeRaxi', async ({ page }) => {
 test('the home link follows the color scheme and shares a large preview', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.getByText(/hmmr dev LLC ·/i)).toHaveCount(0);
-	const logo = page.getByRole('link', { name: 'hmmr.dev', exact: true }).locator('img');
+	const logo = page.getByRole('link', { name: 'hmmr.dev', exact: true }).locator('img:visible');
 	for (const scheme of ['dark', 'light'] as const) {
 		await page.emulateMedia({ colorScheme: scheme });
 		await expect
@@ -237,4 +237,15 @@ test('the home link follows the color scheme and shares a large preview', async 
 		'content',
 		'https://hmmr.dev/brand/share.png'
 	);
+});
+
+test('the theme button overrides the device preference across reloads', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'dark' });
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Switch to light mode' }).click();
+	await page.reload();
+	await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(246, 243, 236)');
+	await expect(page.locator('header img[src$="header-light.svg"]')).toBeVisible();
+	await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+	await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(15, 15, 13)');
 });

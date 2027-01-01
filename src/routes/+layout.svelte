@@ -9,6 +9,17 @@
 	let { data, children } = $props();
 	const t = $derived(messages(data.locale));
 	const other = $derived(data.locale === 'de' ? 'en' : 'de');
+
+	function switchTheme() {
+		const root = document.documentElement;
+		const next = getComputedStyle(root).colorScheme === 'light' ? 'dark' : 'light';
+		root.dataset.theme = next;
+		try {
+			localStorage.setItem('theme', next);
+		} catch {
+			// Keep the selection for this page when storage is unavailable.
+		}
+	}
 </script>
 
 <svelte:head>
@@ -29,10 +40,14 @@
 <div class="wrap">
 	<header>
 		<a class="mark" href="/">
-			<picture>
-				<source media="(prefers-color-scheme: light)" srcset="/brand/header-light.svg" />
-				<img src="/brand/header-dark.svg" width="1005" height="250" alt="hmmr.dev" />
-			</picture>
+			<img class="on-dark" src="/brand/header-dark.svg" width="1005" height="250" alt="hmmr.dev" />
+			<img
+				class="on-light"
+				src="/brand/header-light.svg"
+				width="1005"
+				height="250"
+				alt="hmmr.dev"
+			/>
 		</a>
 		<a
 			class="lang"
@@ -44,6 +59,20 @@
 			<span class:on={data.locale === 'en'}>EN</span> /
 			<span class:on={data.locale === 'de'}>DE</span>
 		</a>
+		<button type="button" onclick={switchTheme}>
+			<span class="on-dark" title={t.lightMode}>
+				<svg aria-hidden="true" viewBox="0 0 24 24">
+					<circle cx="12" cy="12" r="4" /><path
+						d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+					/>
+				</svg><span class="sr">{t.lightMode}</span>
+			</span>
+			<span class="on-light" title={t.darkMode}>
+				<svg aria-hidden="true" viewBox="0 0 24 24">
+					<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+				</svg><span class="sr">{t.darkMode}</span>
+			</span>
+		</button>
 	</header>
 
 	<main>{@render children()}</main>
@@ -57,37 +86,73 @@
 
 <style>
 	:global(:root) {
-		--bg: #0f0f0d;
-		--fg: #eeeae2;
-		--muted: #8f8b82;
-		--line: #2a2925;
-		--h0: #1d1c19;
-		--h1: #173a22;
-		--h2: #1f6b37;
-		--h3: #2ea44f;
-		--h4: #4ade80;
-		--accent: #4ade80;
-		--tip-bg: #f2eee6;
-		--tip-fg: #15140f;
+		--bg: light-dark(#f6f3ec, #0f0f0d);
+		--fg: light-dark(#17160f, #eeeae2);
+		--muted: light-dark(#6f6b61, #8f8b82);
+		--line: light-dark(#ddd8cc, #2a2925);
+		--h0: light-dark(#e7e2d6, #1d1c19);
+		--h1: light-dark(#b5e3c0, #173a22);
+		--h2: light-dark(#6cc486, #1f6b37);
+		--h3: light-dark(#2a9a4f, #2ea44f);
+		--h4: light-dark(#146b32, #4ade80);
+		--accent: light-dark(#2a9a4f, #4ade80);
+		--tip-bg: light-dark(#17160f, #f2eee6);
+		--tip-fg: light-dark(#f6f3ec, #15140f);
 		--sans: 'IBM Plex Sans', system-ui, sans-serif;
 		--mono: 'IBM Plex Mono', ui-monospace, monospace;
 		--display: 'Archivo', system-ui, sans-serif;
 	}
+
+	:global(:root) {
+		color-scheme: dark;
+		--on-dark: block;
+		--on-light: none;
+	}
 	@media (prefers-color-scheme: light) {
-		:global(:root) {
-			--bg: #f6f3ec;
-			--fg: #17160f;
-			--muted: #6f6b61;
-			--line: #ddd8cc;
-			--h0: #e7e2d6;
-			--h1: #b5e3c0;
-			--h2: #6cc486;
-			--h3: #2a9a4f;
-			--h4: #146b32;
-			--accent: #2a9a4f;
-			--tip-bg: #17160f;
-			--tip-fg: #f6f3ec;
+		:global(:root:not([data-theme])) {
+			color-scheme: light;
+			--on-dark: none;
+			--on-light: block;
 		}
+	}
+	:global(:root[data-theme='light']) {
+		color-scheme: light;
+		--on-dark: none;
+		--on-light: block;
+	}
+	.on-dark {
+		display: var(--on-dark);
+	}
+	.on-light {
+		display: var(--on-light);
+	}
+	button {
+		background: none;
+		color: var(--muted);
+		border: 0;
+		cursor: pointer;
+		padding: 11px;
+		margin: 0 -11px 0 6px;
+	}
+	button:hover,
+	button:focus-visible {
+		color: var(--fg);
+	}
+	button svg {
+		display: block;
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+	}
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
 	}
 	:global(*) {
 		box-sizing: border-box;
@@ -113,15 +178,16 @@
 	}
 	header {
 		display: flex;
-		justify-content: space-between;
+		justify-content: flex-start;
 		align-items: center;
 	}
 	.mark img {
-		display: block;
-		width: min(252px, calc(100vw - 120px));
+		width: min(252px, calc(100vw - 144px));
 		height: auto;
 	}
 	.lang {
+		margin-left: auto;
+		white-space: nowrap;
 		font: 500 13px var(--mono);
 		color: var(--muted);
 		text-decoration: none;

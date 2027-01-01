@@ -12,7 +12,7 @@ const en: Section[] = [
 	{
 		heading: 'Cookies',
 		text: [
-			'The only cookie remembers the language you picked. No tracking, no analytics, nothing loaded from other sites.'
+			'The only cookie remembers the language you picked. Your browser stores your theme choice locally. No tracking, no analytics, nothing loaded from other sites.'
 		]
 	},
 	{
@@ -33,7 +33,7 @@ const de: Section[] = [
 	{
 		heading: 'Cookies',
 		text: [
-			'Das einzige Cookie merkt sich die gewählte Sprache. Kein Tracking, keine Analyse, nichts von anderen Seiten.'
+			'Das einzige Cookie merkt sich die gewählte Sprache. Dein Browser speichert die Designauswahl lokal. Kein Tracking, keine Analyse, nichts von anderen Seiten.'
 		]
 	},
 	{

@@ -44,6 +44,8 @@ const en = {
 	contact: 'Contact',
 	back: 'Back',
 	switchTo: 'Auf Deutsch',
+	lightMode: 'Switch to light mode',
+	darkMode: 'Switch to dark mode',
 	numberLocale: 'en-US',
 	dateLocale: 'en-GB'
 };
@@ -80,6 +82,8 @@ const de: Messages = {
 	contact: 'Kontakt',
 	back: 'Zurück',
 	switchTo: 'In English',
+	lightMode: 'Hellen Modus aktivieren',
+	darkMode: 'Dunklen Modus aktivieren',
 	numberLocale: 'de-DE',
 	dateLocale: 'de-DE'
 };
