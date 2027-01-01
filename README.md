@@ -1,12 +1,21 @@
 # home
 
-The company page at `hmmr.dev`: who hmmr dev LLC is, links to GitHub, GitLab, LinkedIn and email,
-a legal notice, and one activity heatmap of the last 12 months that adds up GitHub and GitLab
-contributions and Claude Code and Codex working sessions. English by default, German when the
-browser's first language is German, with a remembered switch.
+The homepage of hmmr dev LLC, live at [hmmr.dev](https://hmmr.dev): who is behind it, what has been built
+lately, and a year of activity.
 
-SvelteKit (adapter-node), no database: `DATA_DIR/activity.json` keeps the last good answer of each
-source. Fonts are bundled; the page asks no third party for anything.
+![The homepage in dark mode with the activity of the last 12 months](docs/screenshots/home.webp)
+
+## What it does
+
+- **One activity grid from four sources:** GitHub and GitLab contributions plus Claude Code and Codex
+  working sessions.
+- **Asks no third party for anything:** fonts are bundled, there is no tracking, and the only cookie
+  remembers the language.
+- **English and German**, picked from the browser, light and dark.
+- **Current numbers by themselves:** the releases, commits and tests of Raxi are counted daily.
+
+Built with SvelteKit (Svelte 5) and TypeScript, without a database: `DATA_DIR/activity.json` keeps the last
+good answer of each source.
 
 ## Where the numbers come from
 
@@ -38,7 +47,9 @@ npm run ai-activity -- --dry-run   # what the laptop would send
 
 ## Hosting
 
-`compose.yml` joins the shared Traefik on the VPS (`../infra/README.md`, "How a service joins") for
-`hmmr.dev` and `www.hmmr.dev`; releases go through `ops/release.sh X.Y.Z`. While Cloudflare Access
-guards the site, `/api/activity` needs a bypass rule so the laptop's upload reaches it (the bearer
-token still protects it).
+`compose.yml` joins the shared Traefik on my own server for `hmmr.dev` and `www.hmmr.dev`. `ops/release.sh X.Y.Z`
+releases there and needs a private repo, so it won't run elsewhere.
+
+## License
+
+[MIT](LICENSE)
