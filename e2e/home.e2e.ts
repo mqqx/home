@@ -222,3 +222,18 @@ test('shouldShowTheActivityBeforeRaxi', async ({ page }) => {
 
 	expect(activity!.y).toBeLessThan(raxi!.y);
 });
+
+test('the home link follows the color scheme and shares a large preview', async ({ page }) => {
+	await page.goto('/');
+	const logo = page.getByRole('link', { name: 'hmmr.dev', exact: true }).locator('img');
+	for (const scheme of ['dark', 'light'] as const) {
+		await page.emulateMedia({ colorScheme: scheme });
+		await expect
+			.poll(() => logo.evaluate((img: HTMLImageElement) => img.currentSrc))
+			.toContain(`/brand/wordmark-${scheme}.svg`);
+	}
+	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+		'content',
+		'https://hmmr.dev/brand/share.png'
+	);
+});

@@ -14,11 +14,26 @@
 <svelte:head>
 	<title>{t.title}</title>
 	<meta name="description" content={t.description} />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={t.title} />
+	<meta property="og:description" content={t.description} />
+	<meta property="og:url" content={`https://hmmr.dev${page.url.pathname}`} />
+	<meta property="og:image" content="https://hmmr.dev/brand/share.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="hmmr.dev — Software Engineering" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://hmmr.dev/brand/share.png" />
 </svelte:head>
 
 <div class="wrap">
 	<header>
-		<a class="mark" href="/">hmmr<span>.</span>dev</a>
+		<a class="mark" href="/">
+			<picture>
+				<source media="(prefers-color-scheme: light)" srcset="/brand/wordmark-light.svg" />
+				<img src="/brand/wordmark-dark.svg" width="132" height="20" alt="hmmr.dev" />
+			</picture>
+		</a>
 		<a
 			class="lang"
 			href="/lang/{other}?back={encodeURIComponent(page.url.pathname)}"
@@ -99,15 +114,12 @@
 	header {
 		display: flex;
 		justify-content: space-between;
-		align-items: baseline;
+		align-items: center;
 	}
-	.mark {
-		font: 800 26px/1 var(--display);
-		letter-spacing: -0.03em;
-		text-decoration: none;
-	}
-	.mark span {
-		color: var(--accent);
+	.mark img {
+		display: block;
+		width: 132px;
+		height: auto;
 	}
 	.lang {
 		font: 500 13px var(--mono);
