@@ -13,6 +13,7 @@
 	function project(name: keyof Messages['projects'], file: string) {
 		return { name, image: `/showcase/${file}.webp`, ...t.projects[name] };
 	}
+	const TECH = ['Java', 'Spring Boot', 'Vue', 'TypeScript', 'Capacitor', 'SQLite'].join(' · ');
 	const projects = $derived([
 		project('Office', 'office'),
 		project('Dashboard', `pm25-${locale}`),
@@ -87,6 +88,7 @@
 				{/if}
 				<li><b>2</b> {t.showcaseApps}</li>
 			</ul>
+			<p class="tech" data-testid="tech">{TECH}</p>
 		</div>
 	</div>
 </section>
@@ -224,6 +226,12 @@
 	.projects p {
 		font-size: 16px;
 		opacity: 0.86;
+	}
+	p.tech {
+		margin-top: 10px;
+		font: 400 12px/1.6 var(--mono);
+		color: var(--muted);
+		opacity: 1;
 	}
 	dialog {
 		margin: auto;

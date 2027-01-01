@@ -9,9 +9,11 @@
 	const t = $derived(messages(data.locale));
 </script>
 
-<section class="intro">
+<section class="intro" data-testid="intro">
 	<h1>{t.headline}</h1>
-	<p class="lede">{t.lede}</p>
+	<div class="lede">
+		{#each t.lede as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+	</div>
 	<nav class="links">
 		<a class="contact" href={`mailto:${EMAIL}`}><Icon name="email" />{t.contactMe}</a>
 		{#each LINKS as link (link.name)}
@@ -42,7 +44,9 @@
 		max-width: 24ch;
 	}
 	.lede {
-		max-width: 60ch;
+		display: grid;
+		gap: 14px;
+		max-width: 66ch;
 		opacity: 0.86;
 	}
 	.links {

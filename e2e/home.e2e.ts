@@ -267,3 +267,50 @@ test('the four smaller projects follow Raxi and open real screenshots', async ({
 		await page.keyboard.press('Escape');
 	}
 });
+
+for (const [locale, role, today, offer] of [
+	[
+		'en-US',
+		'senior full-stack engineer',
+		'directing AI agents',
+		'Available for freelance projects'
+	],
+	['de-DE', 'Senior Full-Stack-Entwickler', 'KI-Agenten', 'Verfügbar für freiberufliche Projekte']
+]) {
+	test(`shouldSayWhoIsBehindThePageAndWhatIsOffered_when${locale}`, async ({ browser }) => {
+		const context = await browser.newContext({ locale });
+		const page = await context.newPage();
+
+		await page.goto('/');
+
+		const intro = page.getByTestId('intro');
+		await expect(intro).toContainText('Maximilian Hammer');
+		await expect(intro).toContainText(role);
+		await expect(intro).toContainText(today);
+		await expect(intro).toContainText(offer);
+		await context.close();
+	});
+}
+
+test('shouldNameTheTechnologies_onlyOnRaxi', async ({ page }) => {
+	await page.goto('/');
+
+	await expect(page.getByTestId('tech')).toHaveText([
+		'Java · Spring Boot · Vue · TypeScript · Capacitor · SQLite'
+	]);
+});
+
+test('shouldKeepTheContactButtonOnOneLine_onAPhoneInGerman', async ({ browser }) => {
+	const context = await browser.newContext({
+		locale: 'de-DE',
+		viewport: { width: 360, height: 780 }
+	});
+	const page = await context.newPage();
+
+	await page.goto('/');
+
+	const button = page.getByRole('link', { name: 'Kontakt' });
+	const [content, box] = await button.evaluate((link) => [link.scrollHeight, link.clientHeight]);
+	expect(content).toBeLessThanOrEqual(box);
+	await context.close();
+});

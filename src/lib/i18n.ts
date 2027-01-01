@@ -18,7 +18,11 @@ const en = {
 	title: 'hmmr.dev — software engineering',
 	description: 'hmmr dev LLC: building and running software, remote for clients anywhere.',
 	headline: 'Software that carries real load.',
-	lede: 'Fourteen years of building, releasing and running software, from a credit-card platform for 2.5 million cardholders to a building-data platform with more than 30 services. Today I digitalise businesses. Remote, for clients anywhere.',
+	lede: [
+		'I’m Maximilian Hammer, a senior full-stack engineer. I build and run software that businesses depend on, from platforms serving millions to complete products I take from first idea to production.',
+		'Today I digitalise entire businesses, directing AI agents to deliver what used to take a whole team. The latest example is Raxi, which a taxi company runs its daily operations on, from dispatch to billing.',
+		'Behind that are fourteen years of engineering: I built self-service portals for regional energy providers, worked on a multi-tenant credit-card platform for 2.5 million cardholders, and led the end-to-end overhaul of a building-data platform with 30+ services. Available for freelance projects, remote.'
+	],
 	projects: {
 		Office: {
 			title: 'Time tracking and invoicing',
@@ -43,8 +47,9 @@ const en = {
 	},
 	showcase: 'Raxi · dispatch for taxi companies',
 	showcaseText: [
-		'Dispatch, shift planning and billing for taxi companies, plus the app their drivers use on every trip.',
-		'Designed, built and run by me since July 2026, using agentic engineering.'
+		'Dispatch, shift planning and billing in one place, plus the app drivers use on every trip. In daily use at a taxi company.',
+		'Raxi connects taximeters, a dispatch platform and a public-transport booking system. Changes show up in near real time, without anyone typing them in twice.',
+		'Designed, built and run by me, at the pace of a team. I set the architecture and direct AI agents through the implementation, constrained by a strict harness including a full test suite.'
 	],
 	showcaseCounts: { releases: 'releases', commits: 'commits', tests: 'tests' },
 	showcaseApps: 'Android apps on Google Play',
@@ -78,7 +83,11 @@ const de: Messages = {
 	title: 'hmmr.dev — Softwareentwicklung',
 	description: 'hmmr dev LLC: Software bauen und betreiben, remote für Kunden überall.',
 	headline: 'Software mit Substanz.',
-	lede: 'Seit vierzehn Jahren entwickle, veröffentliche und betreibe ich Software, von einer Kreditkarten-Plattform für 2,5 Millionen Karteninhaber bis zu einer Gebäudedatenplattform mit über 30 Services. Heute digitalisiere ich Unternehmen. Remote, für Kunden überall.',
+	lede: [
+		'Ich bin Maximilian Hammer, Senior Full-Stack-Entwickler. Ich baue und betreibe Software, auf die Unternehmen angewiesen sind, von Plattformen für Millionen Nutzer bis zu kompletten Produkten, die ich von der ersten Idee in den Betrieb bringe.',
+		'Heute digitalisiere ich ganze Unternehmen und steuere dabei KI-Agenten, die umsetzen, wofür es früher ein ganzes Team brauchte. Jüngstes Beispiel ist Raxi: Damit steuert ein Taxiunternehmen sein Tagesgeschäft, von der Disposition bis zur Abrechnung.',
+		'Dahinter stehen vierzehn Jahre Erfahrung: Ich habe Self-Service-Portale für regionale Energieversorger entwickelt, an einer mandantenfähigen Kreditkarten-Plattform für 2,5 Millionen Karteninhaber gearbeitet und die technische Neuaufstellung einer Gebäudedatenplattform mit über 30 Services geleitet. Verfügbar für freiberufliche Projekte, remote.'
+	],
 	projects: {
 		Office: {
 			title: 'Zeiterfassung und Rechnungen',
@@ -103,13 +112,14 @@ const de: Messages = {
 	},
 	showcase: 'Raxi · Disposition für Taxiunternehmen',
 	showcaseText: [
-		'Disposition, Schichtplanung und Abrechnung für Taxiunternehmen, dazu die App, mit der die Fahrer jede Fahrt abwickeln.',
-		'Seit Juli 2026 von mir entworfen, gebaut und betrieben, mit Agentic Engineering.'
+		'Disposition, Schichtplanung und Abrechnung an einem Ort, dazu die App, mit der die Fahrer jede Fahrt abwickeln. Täglich im Einsatz bei einem Taxiunternehmen.',
+		'Raxi verbindet Taxameter, eine Dispositionsplattform und ein Buchungssystem des öffentlichen Nahverkehrs. Änderungen erscheinen nahezu in Echtzeit, ohne dass jemand etwas doppelt eintippt.',
+		'Von mir entworfen, gebaut und betrieben, im Tempo eines Teams. Ich gebe die Architektur vor und steuere KI-Agenten durch die Umsetzung, in einem streng abgesicherten Rahmen mit vollständiger Testsuite.'
 	],
 	showcaseCounts: { releases: 'Releases', commits: 'Commits', tests: 'Tests' },
 	showcaseApps: 'Android-Apps bei Google Play',
 	showcaseSlides: { plan: 'Tagesplan', shifts: 'Schichtplan', driver: 'Raxi Fahrer' },
-	contactMe: 'Kontakt aufnehmen',
+	contactMe: 'Kontakt',
 	links: { github: 'GitHub', gitlab: 'GitLab', linkedin: 'LinkedIn' },
 	activity: 'Aktivität · letzte 12 Monate',
 	contributions: (n: string) => `${n} Beiträge`,
