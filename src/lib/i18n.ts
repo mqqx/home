@@ -17,7 +17,6 @@ export function pickLocale(saved: string | undefined, acceptLanguage: string | n
 const en = {
 	title: 'hmmr.dev — software engineering',
 	description: 'hmmr dev LLC: building and running software, remote for clients anywhere.',
-	kicker: 'hmmr dev LLC · Software engineering',
 	headline: 'Software that carries real load.',
 	lede: 'Fourteen years of building, releasing and running software, from a credit-card platform for 2.5 million cardholders to a building-data platform with more than 30 services. Today I digitalise businesses. Remote, for clients anywhere.',
 	showcase: 'Raxi · dispatch for taxi companies',
@@ -54,7 +53,6 @@ export type Messages = typeof en;
 const de: Messages = {
 	title: 'hmmr.dev — Softwareentwicklung',
 	description: 'hmmr dev LLC: Software bauen und betreiben, remote für Kunden überall.',
-	kicker: 'hmmr dev LLC · Softwareentwicklung',
 	headline: 'Software mit Substanz.',
 	lede: 'Seit vierzehn Jahren entwickle, veröffentliche und betreibe ich Software, von einer Kreditkarten-Plattform für 2,5 Millionen Karteninhaber bis zu einer Gebäudedatenplattform mit über 30 Services. Heute digitalisiere ich Unternehmen. Remote, für Kunden überall.',
 	showcase: 'Raxi · Disposition für Taxiunternehmen',

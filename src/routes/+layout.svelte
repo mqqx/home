@@ -30,8 +30,8 @@
 	<header>
 		<a class="mark" href="/">
 			<picture>
-				<source media="(prefers-color-scheme: light)" srcset="/brand/wordmark-light.svg" />
-				<img src="/brand/wordmark-dark.svg" width="132" height="20" alt="hmmr.dev" />
+				<source media="(prefers-color-scheme: light)" srcset="/brand/signature-light.svg" />
+				<img src="/brand/signature-dark.svg" width="1005" height="238" alt="hmmr.dev" />
 			</picture>
 		</a>
 		<a
@@ -118,7 +118,7 @@
 	}
 	.mark img {
 		display: block;
-		width: 132px;
+		width: min(252px, calc(100vw - 120px));
 		height: auto;
 	}
 	.lang {

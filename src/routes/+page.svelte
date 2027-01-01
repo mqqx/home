@@ -10,7 +10,6 @@
 </script>
 
 <section class="intro">
-	<p class="kicker">{t.kicker}</p>
 	<h1>{t.headline}</h1>
 	<p class="lede">{t.lede}</p>
 	<nav class="links">
@@ -36,16 +35,10 @@
 	.intro {
 		padding-top: 96px;
 	}
-	.kicker {
-		font: 500 12px var(--mono);
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--muted);
-	}
 	h1 {
 		font: 800 54px/1.02 var(--display);
 		letter-spacing: -0.035em;
-		margin: 18px 0 28px;
+		margin-bottom: 28px;
 		max-width: 24ch;
 	}
 	.lede {

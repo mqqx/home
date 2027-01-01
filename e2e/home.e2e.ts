@@ -225,12 +225,13 @@ test('shouldShowTheActivityBeforeRaxi', async ({ page }) => {
 
 test('the home link follows the color scheme and shares a large preview', async ({ page }) => {
 	await page.goto('/');
+	await expect(page.getByText(/hmmr dev LLC ·/i)).toHaveCount(0);
 	const logo = page.getByRole('link', { name: 'hmmr.dev', exact: true }).locator('img');
 	for (const scheme of ['dark', 'light'] as const) {
 		await page.emulateMedia({ colorScheme: scheme });
 		await expect
 			.poll(() => logo.evaluate((img: HTMLImageElement) => img.currentSrc))
-			.toContain(`/brand/wordmark-${scheme}.svg`);
+			.toContain(`/brand/signature-${scheme}.svg`);
 	}
 	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
 		'content',
