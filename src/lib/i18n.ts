@@ -27,7 +27,7 @@ const en = {
 		},
 		Dashboard: {
 			title: 'Air quality',
-			text: 'Compare a year of daily PM2.5 levels in Bangkok, Phuket, Munich and Nuremberg. Shading distinguishes estimates from measurements.',
+			text: 'Compare daily PM2.5 levels in your chosen cities over the past year. See what percentage of days exceeded 15, 25 and 35 µg/m³.',
 			alt: 'Daily PM2.5 heatmaps for Bangkok, Phuket, Munich and Nuremberg'
 		},
 		Health: {
@@ -87,7 +87,7 @@ const de: Messages = {
 		},
 		Dashboard: {
 			title: 'Luftqualität',
-			text: 'Ein Jahr Feinstaubwerte für Bangkok, Phuket, München und Nürnberg im Vergleich. Geschätzte Tageswerte sind blasser dargestellt.',
+			text: 'Vergleiche die PM2,5-Tageswerte ausgewählter Städte im letzten Jahr. An wie viel Prozent der Tage lagen sie über 15, 25 und 35 µg/m³?',
 			alt: 'Tägliche PM2,5-Werte für Bangkok, Phuket, München und Nürnberg'
 		},
 		Health: {
