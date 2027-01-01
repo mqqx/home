@@ -26,9 +26,9 @@ const en = {
 			alt: 'Time entries for a project workday'
 		},
 		Dashboard: {
-			title: 'Air quality and markets',
-			text: 'Compare a year of fine particle levels in Bangkok and Nuremberg alongside exchange rates and market trends.',
-			alt: 'PM2.5 in Bangkok and Nuremberg and example market prices'
+			title: 'Air quality',
+			text: 'Compare a year of daily PM2.5 levels in Bangkok, Phuket, Munich and Nuremberg. Shading distinguishes estimates from measurements.',
+			alt: 'Daily PM2.5 heatmaps for Bangkok, Phuket, Munich and Nuremberg'
 		},
 		Health: {
 			title: 'Health records',
@@ -86,9 +86,9 @@ const de: Messages = {
 			alt: 'Zeiteinträge eines Arbeitstags'
 		},
 		Dashboard: {
-			title: 'Luftqualität und Märkte',
-			text: 'Ein Jahr Feinstaubwerte für Bangkok und Nürnberg im Vergleich, ergänzt um Wechselkurse und Markttrends.',
-			alt: 'Feinstaub in Bangkok und Nürnberg und beispielhafte Kursdaten'
+			title: 'Luftqualität',
+			text: 'Ein Jahr Feinstaubwerte für Bangkok, Phuket, München und Nürnberg im Vergleich. Geschätzte Tageswerte sind blasser dargestellt.',
+			alt: 'Tägliche PM2,5-Werte für Bangkok, Phuket, München und Nürnberg'
 		},
 		Health: {
 			title: 'Gesundheitsdaten',

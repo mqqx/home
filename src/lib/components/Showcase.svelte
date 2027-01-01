@@ -15,7 +15,7 @@
 	}
 	const projects = $derived([
 		project('Office', 'office'),
-		project('Dashboard', `me-${locale}`),
+		project('Dashboard', `air-${locale}`),
 		project('Health', `health-${locale}`),
 		project('Travel', `travel-${locale}`)
 	] as const);
