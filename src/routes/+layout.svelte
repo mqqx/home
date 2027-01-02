@@ -1,12 +1,22 @@
 <script lang="ts">
 	import './eras.css';
-	import { onMount } from 'svelte';
+	import { replaceState } from '$app/navigation';
+	const styleQuery = $derived.by(() => {
+		const shared = page.url.searchParams.get('theme');
+		return shared && /^(1995|2001|2007|2012|2016|today)$/.test(shared) ? '?theme=' + shared : '';
+	});
+	import { onMount, setContext } from 'svelte';
 	let era = $state('');
+	setContext('era', () => era);
 	onMount(() => {
 		era = document.documentElement.dataset.era ?? '';
 	});
 	function selectEra(value: string) {
 		era = value;
+		const url = new URL(location.href);
+		if (value) url.searchParams.set('theme', value);
+		else url.searchParams.delete('theme');
+		replaceState(url, page.state);
 		document.documentElement.dataset.era = value;
 		try {
 			localStorage.setItem('era', value);
@@ -55,7 +65,7 @@
 
 <div class="wrap">
 	<header>
-		<a class="mark" href="/">
+		<a class="mark" href="/{styleQuery}">
 			<img class="on-dark" src="/brand/header-dark.svg" width="1005" height="250" alt="hmmr.dev" />
 			<img
 				class="on-light"
@@ -79,7 +89,7 @@
 		</select>
 		<a
 			class="lang"
-			href="/lang/{other}?back={encodeURIComponent(page.url.pathname)}"
+			href="/lang/{other}?back={encodeURIComponent(page.url.pathname + styleQuery)}"
 			hreflang={other}
 			title={t.switchTo}
 			data-sveltekit-reload
@@ -107,8 +117,8 @@
 
 	<footer>
 		<span>© {new Date().getFullYear()} hmmr dev LLC</span>
-		<a href="/legal">{t.legal}</a>
-		<a href="/privacy">{t.privacy}</a>
+		<a href="/legal{styleQuery}">{t.legal}</a>
+		<a href="/privacy{styleQuery}">{t.privacy}</a>
 	</footer>
 </div>
 

@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
+	import GuestCounter from '#lib/components/GuestCounter.svelte';
+	const currentEra = getContext<() => string>('era');
 	import Heatmap from '#lib/components/Heatmap.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Showcase from '#lib/components/Showcase.svelte';
@@ -40,6 +43,7 @@
 			✎ {data.locale === 'de' ? 'Gästebuch per Mail' : 'Guestbook by email'}
 		</a><span>★ HTML ★</span><span>800 × 600</span>
 	</div>
+	{#if currentEra() === '2001'}<GuestCounter german={data.locale === 'de'} />{/if}
 </section>
 
 <Heatmap activity={data.activity} {t} />

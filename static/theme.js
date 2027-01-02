@@ -1,9 +1,15 @@
-// Restore the preference before the first paint, including on full-page navigation.
+// Apply shared styles before first paint, even when storage is blocked.
+const styles = ['1995', '2001', '2007', '2012', '2016'];
+const shared = new URLSearchParams(location.search).get('theme');
+const root = document.documentElement;
+if (styles.includes(shared)) root.dataset.era = shared;
 try {
-	const era = localStorage.getItem('era');
-if (era && ['1995','2001','2007','2012','2016'].includes(era)) document.documentElement.dataset.era=era;
-const theme = localStorage.getItem('theme');
-	if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+	if (shared !== 'today' && !root.dataset.era) {
+		const saved = localStorage.getItem('era');
+		if (styles.includes(saved)) root.dataset.era = saved;
+	}
+	const theme = localStorage.getItem('theme');
+	if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
 } catch {
 	// Storage may be blocked by browser settings.
 }
