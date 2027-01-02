@@ -10,6 +10,14 @@
 </script>
 
 <section class="intro" data-testid="intro">
+	<div class="welcome">
+		★ {data.locale === 'de' ? 'Willkommen auf meiner Homepage' : 'Welcome to my homepage'} ★
+	</div>
+	<aside class="profile">
+		<strong>Max</strong>
+		<div class="avatar" aria-hidden="true">mx</div>
+		hmmr.dev<br />Full-stack engineer<br /><a href={`mailto:${EMAIL}`}>{t.contactMe}</a>
+	</aside>
 	<h1>{t.headline}</h1>
 	<div class="lede">
 		{#each t.lede as paragraph (paragraph)}<p>{paragraph}</p>{/each}
@@ -27,6 +35,11 @@
 			</a>
 		{/each}
 	</nav>
+	<div class="badges">
+		<a href={`mailto:${EMAIL}?subject=Guestbook`}>
+			✎ {data.locale === 'de' ? 'Gästebuch per Mail' : 'Guestbook by email'}
+		</a><span>★ HTML ★</span><span>800 × 600</span>
+	</div>
 </section>
 
 <Heatmap activity={data.activity} {t} />

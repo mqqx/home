@@ -1,4 +1,20 @@
 <script lang="ts">
+	import './eras.css';
+	import { onMount } from 'svelte';
+	let era = $state('');
+	onMount(() => {
+		era = document.documentElement.dataset.era ?? '';
+	});
+	function selectEra(value: string) {
+		era = value;
+		document.documentElement.dataset.era = value;
+		try {
+			localStorage.setItem('era', value);
+		} catch {
+			/* Storage may be disabled. */
+		}
+	}
+
 	import '@fontsource/archivo/latin-800.css';
 	import '@fontsource/ibm-plex-sans/latin-400.css';
 	import '@fontsource/ibm-plex-mono/latin-400.css';
@@ -49,6 +65,18 @@
 				alt="hmmr.dev"
 			/>
 		</a>
+		<select
+			aria-label={data.locale === 'de' ? 'Webdesign' : 'Website style'}
+			value={era}
+			onchange={(event) => selectEra(event.currentTarget.value)}
+		>
+			<option value="">{data.locale === 'de' ? 'Heute' : 'Today'}</option>
+			<option value="1995">1995 · WWW</option>
+			<option value="2001">2001 · Homepage</option>
+			<option value="2007">2007 · MySpace</option>
+			<option value="2012">2012 · Retina</option>
+			<option value="2016">2016 · Material</option>
+		</select>
 		<a
 			class="lang"
 			href="/lang/{other}?back={encodeURIComponent(page.url.pathname)}"
@@ -182,11 +210,22 @@
 		align-items: center;
 	}
 	.mark img {
-		width: min(252px, calc(100vw - 144px));
+		width: min(252px, calc(100vw - 296px));
 		height: auto;
 	}
-	.lang {
+	select {
 		margin-left: auto;
+		width: clamp(82px, 18vw, 162px);
+		border: 1px solid var(--line);
+		background: var(--bg);
+		color: var(--fg);
+		padding: 7px 4px;
+		border-radius: 5px;
+		font: 13px var(--sans);
+		cursor: pointer;
+	}
+	.lang {
+		margin-left: 14px;
 		white-space: nowrap;
 		font: 500 13px var(--mono);
 		color: var(--muted);
@@ -209,6 +248,23 @@
 	}
 	footer span {
 		margin-right: auto;
+	}
+	@media (max-width: 540px) {
+		header {
+			flex-wrap: wrap;
+			row-gap: 14px;
+		}
+		.mark img {
+			width: min(178px, calc(100vw - 190px));
+		}
+		.lang {
+			margin-left: auto;
+		}
+		select {
+			order: 1;
+			width: 100%;
+			font-size: 16px;
+		}
 	}
 	@media (max-width: 640px) {
 		.wrap {
