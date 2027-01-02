@@ -1,9 +1,42 @@
 <script lang="ts">
 	import './eras.css';
+	import TimeMachine from '#lib/components/TimeMachine.svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
+	let sequence = 0;
+	const code = [
+		'ArrowUp',
+		'ArrowUp',
+		'ArrowDown',
+		'ArrowDown',
+		'ArrowLeft',
+		'ArrowRight',
+		'ArrowLeft',
+		'ArrowRight',
+		'b',
+		'a'
+	];
+	let unlocked = $state(false);
+	function key(e: KeyboardEvent) {
+		if (
+			e.target instanceof HTMLInputElement ||
+			e.target instanceof HTMLTextAreaElement ||
+			e.target instanceof HTMLSelectElement
+		)
+			return;
+		sequence = e.key === code[sequence] ? sequence + 1 : e.key === 'ArrowUp' ? 1 : 0;
+		if (sequence === code.length) {
+			sequence = 0;
+			unlocked = true;
+			selectEra('terminal');
+		}
+	}
+	setContext('exit', () => selectEra(''));
 	import { replaceState } from '$app/navigation';
 	const styleQuery = $derived.by(() => {
 		const shared = page.url.searchParams.get('theme');
-		return shared && /^(1995|2001|2007|2012|2016|today)$/.test(shared) ? '?theme=' + shared : '';
+		return shared && /^(1995|1998|terminal|2001|2007|2012|2016|today)$/.test(shared)
+			? '?theme=' + shared
+			: '';
 	});
 	import { onMount, setContext } from 'svelte';
 	let era = $state('');
@@ -12,6 +45,15 @@
 		era = document.documentElement.dataset.era ?? '';
 	});
 	function selectEra(value: string) {
+		if (!value) delete document.documentElement.dataset.speed;
+		if (value && !prefersReducedMotion.current)
+			document.querySelector('main')?.animate(
+				[
+					{ opacity: 0.25, transform: 'scale(.95)', filter: 'hue-rotate(160deg)' },
+					{ opacity: 1, transform: 'none', filter: 'none' }
+				],
+				{ duration: 420 }
+			);
 		era = value;
 		const url = new URL(location.href);
 		if (value) url.searchParams.set('theme', value);
@@ -48,7 +90,7 @@
 	}
 </script>
 
-<svelte:head>
+<svelte:window onkeydown={key} /><svelte:head>
 	<title>{t.title}</title>
 	<meta name="description" content={t.description} />
 	<meta property="og:type" content="website" />
@@ -82,7 +124,11 @@
 		>
 			<option value="">{data.locale === 'de' ? 'Heute' : 'Today'}</option>
 			<option value="1995">1995 · WWW</option>
-			<option value="2001">2001 · Homepage</option>
+			<option value="1998">1998 · Desktop</option>{#if unlocked || era === 'terminal'}<option
+					value="terminal"
+				>
+					Terminal
+				</option>{/if}<option value="2001">2001 · Homepage</option>
 			<option value="2007">2007 · MySpace</option>
 			<option value="2012">2012 · Retina</option>
 			<option value="2016">2016 · Material</option>
@@ -94,8 +140,8 @@
 			title={t.switchTo}
 			data-sveltekit-reload
 		>
-			<span class:on={data.locale === 'en'}>EN</span> /
-			<span class:on={data.locale === 'de'}>DE</span>
+			<span class={{ on: data.locale === 'en' }}>EN</span> /
+			<span class={{ on: data.locale === 'de' }}>DE</span>
 		</a>
 		<button type="button" onclick={switchTheme}>
 			<span class="on-dark" title={t.lightMode}>
@@ -111,6 +157,7 @@
 				</svg><span class="sr">{t.darkMode}</span>
 			</span>
 		</button>
+		{#if era}<TimeMachine {era} de={data.locale === 'de'} choose={selectEra} />{/if}
 	</header>
 
 	<main>{@render children()}</main>

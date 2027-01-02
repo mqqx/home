@@ -1,5 +1,5 @@
 // Apply shared styles before first paint, even when storage is blocked.
-const styles = ['1995', '2001', '2007', '2012', '2016'];
+const styles = ['1995', '1998', 'terminal', '2001', '2007', '2012', '2016'];
 const shared = new URLSearchParams(location.search).get('theme');
 const root = document.documentElement;
 if (styles.includes(shared)) root.dataset.era = shared;

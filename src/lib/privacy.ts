@@ -12,7 +12,7 @@ const en: Section[] = [
 	{
 		heading: 'Cookies',
 		text: [
-			'The only cookie remembers the language you picked. Your browser stores your theme choice locally. No tracking, no analytics, nothing loaded from other sites.'
+			'The only cookie remembers the language you picked. Your browser stores your theme choice and visited eras locally. The 2001 guestbook publishes the latest 50 nicknames, messages, optional website links and timestamps. Email us to request removal. The poll and visit counter store totals. No tracking, no analytics, nothing loaded from other sites.'
 		]
 	},
 	{
@@ -33,7 +33,7 @@ const de: Section[] = [
 	{
 		heading: 'Cookies',
 		text: [
-			'Das einzige Cookie merkt sich die gewählte Sprache. Dein Browser speichert die Designauswahl lokal. Kein Tracking, keine Analyse, nichts von anderen Seiten.'
+			'Das einzige Cookie merkt sich die gewählte Sprache. Dein Browser speichert Designauswahl und besuchte Epochen lokal. Das Gästebuch von 2001 veröffentlicht die letzten 50 Spitznamen, Nachrichten, optionalen Links und Zeitangaben. Löschung per E-Mail anfragen. Umfrage und Besucherzähler speichern Summen. Kein Tracking, keine Analyse, nichts von anderen Seiten.'
 		]
 	},
 	{
