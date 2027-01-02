@@ -12,7 +12,11 @@ test('website eras survive navigation independently of color mode', async ({ pag
 	}
 });
 
-test('shared styles override saved choices only for the linked visit', async ({ page }) => {
+test('only explicit links select retro styles, even for returning visitors', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('era', '1998');
+		localStorage.setItem('theme', 'dark');
+	});
 	await page.goto('/?other=1#top');
 	const picker = page.locator('select');
 	await picker.selectOption('2001');
@@ -27,8 +31,11 @@ test('shared styles override saved choices only for the linked visit', async ({ 
 	await expect(picker).toHaveValue('');
 	for (const path of ['/', '/?theme=unknown']) {
 		await page.goto(path);
-		await expect(picker).toHaveValue('2001');
+		await expect(picker).toHaveValue('', { timeout: 1500 });
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+		await expect(page.locator('.desktop')).toHaveCount(0);
 	}
+	await picker.selectOption('1998');
 	await picker.selectOption('');
 	expect(new URL(page.url()).searchParams.has('theme')).toBe(false);
 });

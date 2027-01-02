@@ -4,10 +4,6 @@ const shared = new URLSearchParams(location.search).get('theme');
 const root = document.documentElement;
 if (styles.includes(shared)) root.dataset.era = shared;
 try {
-	if (shared !== 'today' && !root.dataset.era) {
-		const saved = localStorage.getItem('era');
-		if (styles.includes(saved)) root.dataset.era = saved;
-	}
 	const theme = localStorage.getItem('theme');
 	if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
 } catch {

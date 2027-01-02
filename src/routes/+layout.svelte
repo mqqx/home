@@ -60,11 +60,6 @@
 		else url.searchParams.delete('theme');
 		replaceState(url, page.state);
 		document.documentElement.dataset.era = value;
-		try {
-			localStorage.setItem('era', value);
-		} catch {
-			/* Storage may be disabled. */
-		}
 	}
 
 	import '@fontsource/archivo/latin-800.css';
